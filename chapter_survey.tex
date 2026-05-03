@@ -1,0 +1,296 @@
+\chapter{Theoretical Framework and Key Concepts}
+
+\section{Introduction}
+
+Revenue Management (RM) has emerged as a fundamental discipline for industries with perishable inventory and fixed capacity, such as hospitality, airlines, and tourism. Its main objective is to maximize revenue by dynamically controlling prices and allocating limited capacity across different customer segments and time periods.
+
+This study focuses on the integration of Artificial Intelligence for demand modeling and optimization of pricing policies and capacity management. Specifically, the research tackles the challenge of accurately forecasting customer demand as a function of price and contextual variables, then determining optimal dynamic pricing and capacity allocation decisions.
+
+To solve this problem, a \textbf{two-stage approach} is adopted. The first stage consists of developing a high-accuracy demand prediction model using modern Artificial Intelligence techniques. The second stage applies \textbf{Dynamic Programming }to optimize pricing policies and capacity allocation based on the forecasts obtained in the first stage. This ``forecast-then-optimize'' framework combines the predictive power of AI with the rigorous optimality guarantees of dynamic programming.
+
+This chapter establishes the theoretical foundation of the study. It presents the core concepts of Revenue Management, Dynamic Pricing, and Capacity Management. It then reviews demand modeling techniques, ranging from traditional statistical methods to state-of-the-art deep learning approaches. A comprehensive state-of-the-art is provided, followed by the formal theoretical framework of the proposed two-stage methodology.
+
+\section{Revenue Management: Fundamental Concepts}
+
+Revenue Management (RM), also referred to as Yield Management, is a systematic approach to decision-making aimed at maximizing total revenue from a limited and perishable resource through the joint control of pricing and capacity allocation over time \citep{talluri2004theory}.
+
+From an Operations Research perspective, Revenue Management addresses a class of stochastic optimization problems characterized by the following key features:
+
+\begin{itemize}
+    \item \textbf{Fixed and perishable capacity}: The resource (e.g., hotel rooms, airline seats, rental cars) has a fixed upper limit and loses all value if not used by a specific deadline.
+    
+    \item \textbf{High fixed costs and low variable costs}: Once the capacity is created, the cost of serving an additional customer is relatively small compared to the initial investment.
+    
+    \item \textbf{Heterogeneous customer segments}: Customers differ in their arrival times, booking behavior, and price sensitivity.
+    
+    \item \textbf{Stochastic and time-varying demand}: Demand is uncertain and exhibits strong variability due to seasonality, special events, day-of-week effects, and lead time (time remaining until consumption).
+    
+    \item \textbf{Flexible pricing}: The same unit of capacity can be offered at different price levels to different customer segments.
+\end{itemize}
+
+In this context, the central problem is to dynamically decide, at each time period, the price to set and/or the amount of capacity to protect or release, in order to maximize the expected total revenue over the planning horizon, while respecting capacity constraints.
+
+The performance of a revenue management system is typically evaluated using the following operational key performance indicators (KPIs):
+
+\begin{itemize}
+    \item \textbf{Occupancy Rate (OCC)}: The percentage of available capacity that is actually sold.
+    \item \textbf{Average Daily Rate (ADR)}: The average revenue earned per occupied unit of capacity.
+    \item \textbf{Revenue Per Available Room (or Unit) (RevPAR)}: A composite metric calculated as Occupancy Rate $\times$ ADR, widely used to measure overall revenue generation efficiency.
+    \item \textbf{Total Revenue}: The primary objective function to be maximized.
+\end{itemize}
+
+Effective Revenue Management requires solving a complex trade-off between accepting low-price demand early (to ensure high occupancy) and protecting capacity for higher-price demand that may arrive later (to increase revenue per unit).
+
+
+\section{Dynamic Pricing and Capacity Management}
+
+Dynamic Pricing consists of determining the selling price of a perishable resource at each decision epoch as a function of remaining capacity, time until expiration, observed demand intensity, and exogenous factors (such as seasonality, special events, or competitor actions). In contrast to static pricing, where a fixed price list is set in advance, dynamic pricing adjusts prices in response to the evolving state of the system.
+
+From an Operations Research viewpoint, dynamic pricing is a stochastic control problem in which the decision maker seeks to maximize the expected total revenue over a finite horizon by choosing a price \(p_t\) at each time period \(t\), given the current remaining capacity and system state.
+
+Capacity Management, on the other hand, focuses on controlling the allocation of the limited resource across different customer segments or booking classes. This involves two main mechanisms:
+\begin{itemize}
+    \item \textbf{Protection levels}: The number of capacity units reserved (protected) for higher-revenue classes that are expected to arrive later.
+    \item \textbf{Booking limits}: The maximum number of units that can be sold to a particular lower-revenue class.
+\end{itemize}
+
+Classic tools developed in the literature for capacity control include:
+\begin{itemize}
+    \item Littlewood’s rule (Littlewood, 1972)\cite{littlewood}, which provides the optimal protection level for a two-class problem under certain assumptions.
+    \item Expected Marginal Seat Revenue (EMSR) heuristics (Belobaba, 1987, 1989)\cite{belobaba1987} , \cite{belobaba1989}, which extend Littlewood’s rule to multiple fare classes. Two widely used variants are EMSR-a and EMSR-b.
+    \item Bid Price Control (Talluri and van Ryzin, 1998)\cite{talluri1998}, which uses marginal value (bid prices) obtained from linear programming or dynamic programming decomposition to accept or reject booking requests in network settings.
+\end{itemize}
+
+Several authors have proposed dynamic programming formulations for the joint dynamic pricing and capacity allocation problem. For instance, \citet{zhang2017} developed a dynamic programming approach for network revenue management with dynamic pricing and applied it to the hotel industry. \citet{selcuk2019} presented an exact dynamic programming model for price-based revenue management in the airline sector. 
+
+Many practical systems adopt a \textbf{forecast-then-optimize} framework, in which demand is first predicted as a function of price and contextual variables, and the resulting forecast is then used as input to an optimization model (deterministic linear programming, stochastic programming, or dynamic programming). However, this sequential approach can lead to suboptimality because the forecast is generated independently of the subsequent optimization decisions \citep{farias2007, bandalouski2018}.
+
+The joint optimization of dynamic pricing and capacity allocation remains a challenging stochastic optimization problem due to:
+\begin{itemize}
+    \item The stochastic and non-stationary nature of demand arrivals,
+    \item The complex interdependence between the chosen price and the realized demand quantity,
+    \item The high dimensionality of the state space (curse of dimensionality), which often requires approximate dynamic programming or decomposition methods.
+\end{itemize}
+
+Recent studies have explored hybrid approaches that integrate machine learning-based demand models with optimization techniques to improve decision quality in hotel and airline revenue management \citep{zhang2019, bandalouski2021}.
+
+
+\section{Demand Modeling}
+
+Accurate modeling and forecasting of demand is a fundamental component in revenue management systems. Since pricing and capacity allocation decisions are highly sensitive to demand estimates, the quality of the demand model directly impacts the overall performance of the optimization stage.
+
+In the context of revenue management, customer demand is typically modeled as a stochastic function of the offered price and a set of explanatory variables. Formally, the demand at time period \(t\) can be expressed as:
+\begin{equation}
+d_t(p_t, \mathbf{x}_t) = f(p_t, \mathbf{x}_t ; \theta) + \epsilon_t,
+\end{equation}
+where:
+\begin{itemize}
+    \item \(p_t\) is the price set at time \(t\),
+    \item \(\mathbf{x}_t\) is a vector of contextual features including seasonality, day-of-week effects, special events, lead time (time until consumption), competitor prices, and other external factors,
+    \item \(f(\cdot ; \theta)\) is the demand function parameterized by \(\theta\),
+    \item \(\epsilon_t\) represents the random error term capturing unobserved stochasticity.
+\end{itemize}
+
+From an Operations Research perspective, the goal is to construct a high-fidelity predictive model capable of estimating both the expected demand \(\mathbb{E}[d_t(p_t, \mathbf{x}_t)]\) and, when possible, the full demand distribution for a given price and state.
+
+\subsection{Traditional Approaches}
+
+Early approaches to demand forecasting in revenue management relied primarily on statistical time series and regression methods, including:
+\begin{itemize}
+    \item Autoregressive Integrated Moving Average (ARIMA) and Seasonal ARIMA (SARIMA) \cite{BoxJenkins1970} ,
+    \item Exponential smoothing techniques (e.g., Holt-Winters \cite{Holt1957}),
+    \item Linear and multiple regression models,
+    \item Discrete choice models such as the Multinomial Logit (MNL) model.
+\end{itemize}
+
+While these methods offer good interpretability and are computationally efficient, they often struggle to capture complex non-linear relationships, high-dimensional interactions, and abrupt changes due to special events or external shocks.
+
+\subsection{Artificial Intelligence and Machine Learning Approaches}
+
+With the increasing availability of large-scale booking data, modern demand modeling has shifted toward more flexible and powerful machine learning and deep learning techniques. These methods have demonstrated superior predictive performance in capturing non-linearities, temporal dependencies, and interactions between variables.
+
+Prominent approaches include:
+\begin{itemize}
+    \item \textbf{Tree-based ensemble methods}: Random Forests, Gradient Boosting Machines, and particularly XGBoost and LightGBM, which are widely used due to their robustness, speed, and ability to handle mixed data types \citep{chen2016, ke2017}.
+    
+    \item \textbf{Recurrent Neural Networks}: Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU) networks, which are effective at modeling temporal dependencies in sequential booking data \citep{atapattu2025}.
+    
+    \item \textbf{Attention-based architectures}: The Temporal Fusion Transformer (TFT) has gained significant attention for multi-horizon forecasting as it combines interpretable attention mechanisms with the capability to incorporate static covariates, time-varying known inputs, and time-varying unknown inputs \citep{lim2021temporal}.
+\end{itemize}
+
+Recent studies have shown that machine learning models, especially gradient boosting and deep learning architectures, consistently outperform traditional statistical methods in hotel demand forecasting tasks \citep{henriques2024, pereira2022}. Furthermore, hybrid models that combine the strengths of statistical and AI techniques are becoming increasingly popular.
+
+In this study, the first stage of the proposed framework focuses on developing an advanced AI-based demand model capable of producing accurate price-dependent demand forecasts that will subsequently feed into the dynamic programming optimization module.
+
+The performance of the demand model will be evaluated using standard forecasting metrics such as Mean Absolute Error (MAE), Root Mean Square Error (RMSE), Mean Absolute Percentage Error (MAPE), and quantile loss for probabilistic forecasts.
+\subsection{Traditional Approaches}
+Traditional methods include:
+- Time series models: ARIMA, SARIMA, Exponential Smoothing, Prophet
+- Regression models and discrete choice models (Multinomial Logit)
+
+These methods are interpretable but often struggle with non-linear relationships and high-dimensional data.
+
+\subsection{Artificial Intelligence Approaches}
+Modern AI techniques have significantly improved forecasting accuracy:
+- Tree-based ensemble methods: XGBoost, LightGBM
+- Recurrent Neural Networks: LSTM, GRU
+- Attention-based models: Temporal Fusion Transformer (TFT)
+
+The Temporal Fusion Transformer is particularly promising because it combines interpretable attention mechanisms with the ability to handle static covariates, time-varying covariates, and multi-horizon forecasting \citep{lim2021temporal}.
+
+\section{State of the Art}
+
+\subsection{Demand Forecasting with Artificial Intelligence}
+
+The literature has witnessed a significant shift from traditional statistical methods toward machine learning and deep learning techniques for demand forecasting in revenue management. Recent studies consistently demonstrate the superior predictive performance of AI-based models, especially when dealing with large-scale, high-dimensional, and nonlinear booking data.
+
+\citet{henriques2024} conducted a systematic literature review on artificial intelligence methods (including Machine Learning, Deep Learning, and Artificial Neural Networks) applied to hotel demand forecasting. They concluded that AI techniques significantly outperform classical statistical methods when sufficient high-quality data is available. 
+
+Similarly, \citet{pereira2022} compared 22 forecasting methods for short-term hotel demand and found that machine learning models, particularly gradient boosting algorithms and neural networks, achieved the best accuracy across multiple performance metrics.
+
+More advanced deep learning architectures have also shown strong results. Studies employing Long Short-Term Memory (LSTM) networks \citep{atapattu2025} and Temporal Fusion Transformers (TFT) have demonstrated excellent capability in capturing complex seasonal patterns, multiple seasonality, and the impact of external events. Ensemble and hybrid models combining different AI techniques are becoming increasingly popular due to their robustness and improved generalization \citep{ampountolas2026}.
+
+\subsection{Optimization of Pricing and Capacity Allocation}
+
+Classical approaches to revenue management optimization are largely based on dynamic programming formulations \citep{talluri2004theory}. However, the well-known ``curse of dimensionality'' severely limits the applicability of exact dynamic programming to large-scale problems. This has motivated the development of various approximation methods, including Expected Marginal Seat Revenue (EMSR) heuristics, Deterministic Linear Programming (DLP), and Bid Price Control techniques.
+
+In recent years, researchers have increasingly explored the integration of machine learning-based demand forecasts with optimization models. Many studies adopt the ``forecast-then-optimize'' paradigm, in which an AI-driven demand model is first developed and its predictions are subsequently used as input to an optimization module \citep{tang2026, gao2025, zhang2019}.
+
+Despite the rise of approximate and heuristic methods, Dynamic Programming remains a powerful and theoretically sound approach for small to medium-sized instances, as it provides an optimal policy through backward recursion based on the Bellman optimality equation.
+
+\subsection{Research Gaps}
+
+Although substantial progress has been made, several important research gaps persist in the literature:
+
+\begin{itemize}
+    \item Most existing studies focus either on improving demand forecasting accuracy or on developing optimization algorithms, with relatively limited research on the tight integration between advanced AI-based demand models and rigorous dynamic programming frameworks.
+    \item Few works explicitly incorporate context-aware price elasticity within deep learning demand models.
+    \item There is a notable lack of empirical studies and validation in emerging tourism markets, particularly in North Africa.
+\end{itemize}
+
+The present study aims to address these gaps by proposing a structured two-stage framework that combines state-of-the-art Artificial Intelligence techniques for demand modeling with exact Dynamic Programming for pricing and capacity optimization.
+
+\section{Theoretical Framework of the Two-Stage Approach}
+
+This study adopts a sequential two-stage framework that clearly separates demand modeling from optimization. The first stage focuses on accurately predicting demand using Artificial Intelligence techniques, while the second stage optimizes pricing and capacity allocation decisions using stochastic dynamic programming. This ``forecast-then-optimize'' structure is widely used in revenue management practice due to its modularity and computational tractability.
+
+\subsection{Stage 1: Artificial Intelligence Demand Modeling}
+
+In the first stage, an advanced demand forecasting model is developed using deep learning techniques. The goal is to learn the complex relationship between the offered price, contextual variables, and realized demand.
+
+Popular architectures employed for this purpose include Long Short-Term Memory (LSTM) networks and the Temporal Fusion Transformer (TFT). These models are particularly suitable because they can effectively capture temporal dependencies, multiple seasonalities, and non-linear interactions among features.
+
+The demand model is trained to predict the expected demand \(\mathbb{E}[d_t(p_t, \mathbf{x}_t)]\) for a given price \(p_t\) and feature vector \(\mathbf{x}_t\). When possible, the model is extended to produce probabilistic forecasts, which provide a full distribution of possible demand outcomes rather than a single point estimate. Such probabilistic outputs are valuable for handling uncertainty in the subsequent optimization stage.
+
+The model parameters \(\theta\) are estimated by minimizing a suitable loss function. For point forecasting, the Mean Absolute Error (MAE) is commonly used:
+\begin{equation}
+\mathcal{L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} |y_i - \hat{y}_i(\theta)|,
+\end{equation}
+where \(y_i\) is the observed demand and \(\hat{y}_i(\theta)\) is the model prediction. For probabilistic forecasting, quantile loss or the Continuous Ranked Probability Score (CRPS) are preferred.
+
+The input feature set typically includes:
+\begin{itemize}
+    \item Historical booking and cancellation data,
+    \item Price histories and price changes,
+    \item Calendar variables (day of week, month, holidays),
+    \item Lead time (days until check-in or consumption),
+    \item Special events and local festivities,
+    \item Competitor pricing information (when available).
+\end{itemize}
+
+\subsection{Stage 2: Dynamic Programming Optimization}
+
+In the second stage, the demand predictions obtained from the AI model in Stage 1 are integrated into a stochastic dynamic programming (DP) formulation. This stage aims to determine the optimal pricing policy and capacity control decisions over the entire planning horizon.
+
+Let \(V_t(x)\) denote the value function, which represents the maximum expected total revenue that can be achieved from time period \(t\) until the end of the horizon, when the remaining capacity is \(x\) units. The Bellman optimality equation is given by:
+\begin{equation}
+V_t(x) = \max_{p_t \in \mathcal{P}} \left\{ p_t \cdot \mathbb{E}\big[d_t(p_t, \mathbf{x}_t) \big] + \mathbb{E}\big[V_{t+1}\big(x - d_t(p_t, \mathbf{x}_t)\big)\big] \right\},
+\end{equation}
+subject to the capacity constraint \(x - d_t(p_t, \mathbf{x}_t) \geq 0\), and appropriate boundary conditions (usually \(V_{T+1}(x) = 0\) for all \(x\)).
+
+Here, \(\mathcal{P}\) represents the set of admissible prices. The expectation is taken with respect to the demand distribution provided by the AI model developed in Stage 1. The optimal policy \(\pi^*(t, x)\) specifies the best price \(p_t^*\) to offer at each time period \(t\) and for each possible remaining capacity level \(x\).
+
+The solution is obtained through backward recursion: starting from the last period and moving backwards to the beginning of the planning horizon. Although exact dynamic programming suffers from the curse of dimensionality in large problems, it remains an effective and theoretically optimal method for problems of moderate size, which is often the case in single-resource revenue management settings (e.g., a single hotel property).
+
+The main advantage of this two-stage approach lies in its ability to leverage the high predictive accuracy of modern deep learning models while preserving the optimality guarantees and interpretability offered by dynamic programming.
+
+
+\section{Integration of the Two Stages}
+
+The proposed solution adopts a sequential ``forecast-then-optimize'' framework that integrates the two stages in a modular manner. In practice, the Artificial Intelligence demand model is trained offline (or periodically re-trained) using historical booking data. Once trained, the model is used as a demand oracle that provides price-dependent demand predictions \(\mathbb{E}[d_t(p_t, \mathbf{x}_t)]\), which are then fed into the stochastic dynamic programming solver.
+
+This separation of demand modeling and optimization offers several important advantages from an Operations Research perspective:
+\begin{itemize}
+    \item \textbf{Modularity}: Each stage can be developed, validated, and improved independently.
+    \item \textbf{Interpretability}: The contribution and limitations of the forecasting model can be clearly analyzed before being used in the optimization module.
+    \item \textbf{Computational tractability}: Training complex deep learning models and solving dynamic programs are handled separately, making the overall approach more scalable and easier to implement compared to fully end-to-end methods such as pure Reinforcement Learning.
+    \item \textbf{Flexibility}: The demand model can be updated frequently with new data without requiring a complete re-optimization of the policy.
+\end{itemize}
+
+Figure~\ref{fig:framework} illustrates the general architecture of the proposed two-stage framework. The upper part represents Stage 1 (AI-based demand modeling), while the lower part corresponds to Stage 2 (Dynamic Programming optimization). The output of the demand model directly serves as input to the Bellman recursion.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+    node distance=1.2cm and 1.8cm,
+    box/.style={rectangle, draw, rounded corners=8pt, minimum width=4.2cm, minimum height=1.1cm, align=center, fill=blue!5},
+    arrow/.style={-Stealth, thick},
+    title/.style={font=\bfseries}
+]
+
+% Title
+\node[title] at (0,5.5) {Proposed Two-Stage Framework};
+
+% Stage 1
+\node[box] (data) {Historical Booking Data \\ (1 year)};
+\node[box, below=of data] (features) {Feature Engineering \\ (is\_ramadan, days\_to\_eid, holidays, ...)};
+\node[box, below=of features] (ml) {Machine Learning Model \\ $\rightarrow \hat{d}(t)$};
+\node[box, below=of ml] (phi) {Seasonal Correction \\ $\phi(t)$ (Ramadan, Eid, Summer)};
+
+% Stage 2
+\node[box, right=3cm of ml] (pref) {Competitor Benchmarking \\ $\rightarrow p_{\text{ref}}(t)$};
+\node[box, below=of pref] (demand) {Demand Function \\ $d(p,t) = \hat{d}(t) \times \phi(t) \times (p / p_{\text{ref}}(t))^{-\beta}$};
+\node[box, below=of demand] (opt) {Constrained Optimization \\ Maximize Revenue $W$};
+\node[box, below=of opt] (decision) {Wet-Leasing Decision \\ If $D_{\text{total}} > C_{\text{seuil}}$};
+
+% Arrows
+\draw[arrow] (data) -- (features);
+\draw[arrow] (features) -- (ml);
+\draw[arrow] (ml) -- (phi);
+\draw[arrow] (phi) -- (demand);
+
+\draw[arrow] (pref) -- (demand);
+
+\draw[arrow] (demand) -- (opt);
+\draw[arrow] (opt) -- (decision);
+
+% Stage labels
+\node[above=0.3cm of ml, font=\bfseries\large] (stage1) {Stage 1: AI Demand Modeling};
+\node[above=0.3cm of pref, font=\bfseries\large] (stage2) {Stage 2: Pricing Optimization};
+
+\draw[dashed] (stage1.west) -- (stage1.east);
+\draw[dashed] (stage2.west) -- (stage2.east);
+
+% Final Output
+\node[below=0.8cm of decision, box, fill=green!10] (output) {Optimal Prices $p^*(t)$ \\ \& Wet-Leasing Decision};
+
+\draw[arrow] (decision) -- (output);
+
+\end{tikzpicture}
+    \caption{General architecture of the proposed two-stage AI-Dynamic Programming framework for revenue management.}
+    \label{fig:framework}
+\end{figure}
+
+Although this sequential approach may introduce some suboptimality compared to fully joint optimization methods (such as bilevel programming or end-to-end reinforcement learning), it provides a practical and theoretically well-grounded compromise that balances predictive accuracy with optimization rigor.
+
+\section{Conclusion}
+
+This chapter has laid the theoretical foundation for the present study. It introduced the core concepts of Revenue Management from an Operations Research viewpoint, with particular emphasis on dynamic pricing and capacity allocation under stochastic demand. The evolution of demand modeling techniques was reviewed, highlighting the transition from classical statistical methods to modern Artificial Intelligence approaches.
+
+A comprehensive state-of-the-art analysis revealed the strengths of deep learning models for demand forecasting as well as the continuing relevance of dynamic programming for deriving optimal pricing and capacity control policies. The chapter also identified key research gaps, particularly regarding the tight integration of advanced AI forecasting with rigorous optimization techniques and the need for empirical validation in emerging markets.
+
+To address these gaps, this study proposes a clear two-stage framework that combines state-of-the-art Artificial Intelligence for demand modeling in the first stage with stochastic Dynamic Programming for pricing and capacity optimization in the second stage. This approach leverages the predictive power of deep learning while preserving the optimality properties and interpretability offered by dynamic programming.
+
+The formal mathematical formulation of both stages, including the demand function and the Bellman optimality equation, was presented. The modular integration of the two stages was discussed, highlighting its practical advantages.
+
+The following chapter will describe the research methodology in detail, including data collection and preparation, implementation of the AI demand model, formulation and solution of the dynamic program, experimental design, and performance evaluation metrics.

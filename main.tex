@@ -1,0 +1,98 @@
+\documentclass[12pt,a4paper]{report}
+
+% --- Language (polyglossia replaces babel for XeLaTeX) ---
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{arabic}
+
+% --- Fonts ---
+\usepackage{fontspec}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\usepackage{lmodern}
+\usepackage{fontawesome}
+
+% --- Font size ---
+\usepackage[fontsize=14pt]{fontsize}
+
+% --- Page layout ---
+\usepackage{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Colors ---
+\usepackage{xcolor}
+\definecolor{bleuclairfonce}{rgb}{0.2, 0.4, 0.8}
+
+% --- Math ---
+\usepackage{mathrsfs}
+\usepackage{centernot}
+\usepackage{mathtools}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{amsthm}
+\allowdisplaybreaks
+
+% --- Graphics & TikZ ---
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shadows, shapes, arrows}
+
+% --- Tables & floats ---
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+
+% --- Boxes & ornaments ---
+\usepackage{tcolorbox}
+\usepackage{fancybox}
+\usepackage[object=vectorian]{pgfornament}
+\usepackage[tikz]{bclogo}
+
+% --- Lists ---
+\usepackage{enumitem}
+\usepackage{pifont}
+
+% --- References & links ---
+\usepackage[colorlinks=true,linkcolor=black]{hyperref}
+\usepackage{lastpage}
+\usepackage[square,numbers]{natbib}
+
+% --- Theorem environments ---
+\newtheorem{dfn}{Definition}[section]
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{thme}{\underline{Theorem}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{exmp}{Example}[section]
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{rem}{Remark}[section]
+\newtheorem{corol}{Corollary}[section]
+\newtheorem{Table}{Table}[section]
+
+\begin{document}
+
+\thispagestyle{plain}
+
+\pagenumbering{roman}
+\include{remerciment}
+\tableofcontents
+\listoffigures
+\listoftables
+\addcontentsline{toc}{section}{List of contents}
+\addcontentsline{toc}{section}{List of Figures}
+\addcontentsline{toc}{section}{List of Tables}
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\include{introduction}
+\include{chapitre1}
+\include{chapite1-1}
+\include{chapter_survey}
+\include{chapter_modelization}
+\include{chapter_imple}
+\include{conclusion}
+\include{abstract}
+\addcontentsline{toc}{section}{Bibliography}
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

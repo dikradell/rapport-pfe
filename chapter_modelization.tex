@@ -1,0 +1,106 @@
+\chapter{Problem Formulation and Proposed Model}
+
+\section{Introduction}
+
+This chapter presents the mathematical formulation of the problem and the proposed two-stage methodology. The first stage focuses on demand modeling using machine learning, while the second stage optimizes the pricing policy using a constrained optimization model.
+
+The proposed approach is specifically designed for the airline industry, taking into account fixed capacity, strong seasonality (particularly Ramadan and Eid), and competitive pricing.
+
+\section{Sets and Notation}
+
+The booking horizons are defined as follows:
+\[
+T = \{ t_1, t_2, t_3, t_4, t_5 \} = \{ J-90, J-60, J-30, J-15, J-7 \}
+\]
+
+We consider two fare classes: \( i \in \{\text{Economy}, \text{Business}\} \), each with a fixed seating capacity \(C_i\).
+
+Other important parameters are:
+\begin{itemize}
+    \item \(p_{\min}, p_{\max}\): minimum and maximum allowable prices according to company policy,
+    \item \(\beta > 1\): price elasticity of demand,
+    \item \(p_{\text{ref}}(t)\): competitor reference price at horizon \(t\),
+    \item \(C_{\text{seuil}}\): demand threshold above which a second aircraft is wet-leased,
+    \item \(\alpha \in [0.8, 1.0]\) and \(\gamma \in [1.0, 1.5]\): coefficients controlling acceptable price positioning relative to the competitor.
+\end{itemize}
+
+\section{Demand Modeling (Stage 1)}
+
+A machine learning model is trained to predict the base demand \(\hat{d}(t)\) for each booking horizon \(t \in T\). This prediction depends on calendar features such as day of the week, holidays, Ramadan period, days until Eid, and other seasonal indicators.
+
+To compensate for potential underestimation of strong seasonal peaks by the ML model, a seasonal correction factor \(\phi(t)\) is introduced:
+
+\[
+\phi(t) = 
+\begin{cases}
+1.85 & \text{if } t \in \text{Pre-Eid period} \\
+1.60 & \text{if } t \in \text{Ramadan period} \\
+1.30 & \text{if } t \in \text{Pre-Ramadan period} \\
+1.50 & \text{if } t \in \text{Summer period (July-August)} \\
+1.00 & \text{otherwise}
+\end{cases}
+\]
+
+The final demand function is then formulated as:
+
+\begin{equation}
+d(p, t) = \hat{d}(t) \times \phi(t) \times \left( \frac{p}{p_{\text{ref}}(t)} \right)^{-\beta}
+\end{equation}
+
+This function is decreasing in price \(p\), increasing in the predicted base demand \(\hat{d}(t)\), and adjusted according to both seasonality and competitive positioning.
+
+\section{Pricing Optimization Model (Stage 2)}
+
+The objective is to determine the optimal price \(p(t)\) for each horizon \(t \in T\) in order to maximize total expected revenue.
+
+\subsection{Objective Function}
+
+\begin{equation}
+\max_{p(t)} \quad W = \sum_{t \in T} p(t) \cdot \hat{d}(t) \cdot \phi(t) \cdot \left( \frac{p(t)}{p_{\text{ref}}(t)} \right)^{-\beta}
+\end{equation}
+
+\subsection{Constraints}
+
+The optimization problem is subject to the following constraints:
+
+\begin{align}
+\text{(C1)} \quad & p_{\min} \leq p(t) \leq p_{\max} & \forall t \in T \notag \\
+\text{(C2)} \quad & p(t) \leq p(t+1) & \forall t \in T \notag \\
+\text{(C3)} \quad & p(t) \geq \alpha \cdot p_{\text{ref}}(t) & \forall t \in T \notag \\
+\text{(C4)} \quad & p(t) \leq \gamma \cdot p_{\text{ref}}(t) & \forall t \in T \notag
+\end{align}
+
+\subsection{Aircraft Wet-Leasing Decision}
+
+After solving the optimization problem, the total expected demand is calculated as:
+
+\[
+D_{\text{total}}(p^*) = \sum_{t \in T} d(p^*(t), t)
+\]
+
+If \( D_{\text{total}}(p^*) > C_{\text{seuil}} \), a second aircraft is wet-leased to accommodate the excess demand \(D_{\text{total}} - C_{\text{seuil}}\). Otherwise, a single flight is sufficient.
+
+\section{Analytical Insight}
+
+In the unconstrained case, the optimal price for each horizon is given by:
+
+\[
+p^*(t) = \frac{\beta}{\beta - 1} \cdot p_{\text{ref}}(t)
+\]
+
+This expression shows that the optimal markup over the competitor’s price depends heavily on the elasticity parameter \(\beta\).
+
+\section{Overall Methodology Architecture}
+
+The complete solution procedure is as follows:
+
+1. Collect and preprocess one year of historical booking data.
+2. Perform feature engineering (Ramadan indicators, holidays, lead time, etc.).
+3. Train a machine learning model to predict base demand \(\hat{d}(t)\).
+4. Analyze residuals during peak periods and determine the correction factor \(\phi(t)\).
+5. Collect competitor prices \(p_{\text{ref}}(t)\) through benchmarking.
+6. Formulate and solve the constrained optimization problem.
+7. Compute total expected demand and make the wet-leasing decision.
+8. Generate the optimal pricing schedule \(p^*(t)\) for each booking horizon.
+
+This two-stage methodology effectively combines the predictive strength of machine learning with a rigorous optimization model adapted to the operational reality of the airline.

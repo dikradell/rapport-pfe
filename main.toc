@@ -1,0 +1,72 @@
+\xpg@aux {}{english}
+\contentsline {section}{List of contents}{v}{chapter*.3}%
+\contentsline {section}{List of Figures}{v}{chapter*.3}%
+\contentsline {section}{List of Tables}{v}{chapter*.3}%
+\contentsline {chapter}{Introduction}{1}{chapter*.4}%
+\contentsline {chapter}{\numberline {1}Overview of the Host Organization}{2}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Introduction}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2}General Overview of the Company}{3}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}History and Foundation}{3}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Identity Sheet}{4}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Mission, Vision and Values}{5}{subsection.1.2.3}%
+\contentsline {subsection}{\numberline {1.2.4}Main Activities}{5}{subsection.1.2.4}%
+\contentsline {subsubsection}{Passenger Air Transport:}{5}{section*.13}%
+\contentsline {subsubsection}{Charter Transport:}{5}{section*.14}%
+\contentsline {subsubsection}{Air Operations Management:}{6}{section*.15}%
+\contentsline {subsubsection}{Commercial Management and Pricing:}{6}{section*.16}%
+\contentsline {section}{\numberline {1.3}Organization and Company Structure}{6}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Main Departments of the Company}{6}{subsection.1.3.1}%
+\contentsline {subsubsection}{General Management}{6}{section*.17}%
+\contentsline {subsubsection}{Operations Department}{7}{section*.18}%
+\contentsline {subsubsection}{Commercial Department}{7}{section*.19}%
+\contentsline {subsubsection}{Technical and Maintenance Department}{7}{section*.20}%
+\contentsline {subsubsection}{Human Resources Department}{8}{section*.21}%
+\contentsline {subsection}{\numberline {1.3.2}Organizational Chart}{8}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Systems and Tools Used}{10}{subsection.1.3.3}%
+\contentsline {subsubsection}{Commercial Management Systems (Sales \& Passengers)}{10}{section*.23}%
+\contentsline {subsubsection}{Revenue Management Systems}{10}{section*.24}%
+\contentsline {subsubsection}{Databases and Analytical Tools}{11}{section*.25}%
+\contentsline {section}{\numberline {1.4}Fleet and Air Network}{11}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Types of Aircraft}{12}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Destination Network}{12}{subsection.1.4.2}%
+\contentsline {section}{\numberline {1.5}Presentation of the Internship Host Department}{13}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Department Description and Missions}{13}{subsection.1.5.1}%
+\contentsline {subsubsection}{Sales and Distribution:}{14}{section*.27}%
+\contentsline {subsubsection}{Pricing and Revenue Management:}{14}{section*.28}%
+\contentsline {subsubsection}{Charter and Specialized Contracts:}{14}{section*.29}%
+\contentsline {subsection}{\numberline {1.5.2}Link with my PFE Topic}{14}{subsection.1.5.2}%
+\contentsline {subsubsection}{Data Analysis and AI Modeling}{15}{section*.30}%
+\contentsline {subsubsection}{A Holistic Optimization Framework}{15}{section*.31}%
+\contentsline {section}{\numberline {1.6}Conclusion}{15}{section.1.6}%
+\contentsline {chapter}{\numberline {2}Problem Formulation and Proposed AI-Driven Methodology}{17}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{17}{section.2.1}%
+\contentsline {chapter}{\numberline {3}Theoretical Framework and Key Concepts}{19}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{19}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Revenue Management: Fundamental Concepts}{20}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Dynamic Pricing and Capacity Management}{22}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Demand Modeling}{24}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Traditional Approaches}{25}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Artificial Intelligence and Machine Learning Approaches}{26}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Traditional Approaches}{27}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.4.4}Artificial Intelligence Approaches}{27}{subsection.3.4.4}%
+\contentsline {section}{\numberline {3.5}State of the Art}{28}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Demand Forecasting with Artificial Intelligence}{28}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Optimization of Pricing and Capacity Allocation}{29}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Research Gaps}{29}{subsection.3.5.3}%
+\contentsline {section}{\numberline {3.6}Theoretical Framework of the Two-Stage Approach}{30}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Stage 1: Artificial Intelligence Demand Modeling}{31}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Stage 2: Dynamic Programming Optimization}{32}{subsection.3.6.2}%
+\contentsline {section}{\numberline {3.7}Integration of the Two Stages}{33}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Conclusion}{34}{section.3.8}%
+\contentsline {chapter}{\numberline {4}Problem Formulation and Proposed Model}{37}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{37}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Sets and Notation}{37}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Demand Modeling (Stage 1)}{38}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Pricing Optimization Model (Stage 2)}{39}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Objective Function}{39}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Constraints}{39}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Aircraft Wet-Leasing Decision}{40}{subsection.4.4.3}%
+\contentsline {section}{\numberline {4.5}Analytical Insight}{40}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Overall Methodology Architecture}{41}{section.4.6}%
+\contentsline {chapter}{\numberline {5}Methodology and implementation}{42}{chapter.5}%
+\contentsline {chapter}{Abstract}{43}{chapter*.33}%
